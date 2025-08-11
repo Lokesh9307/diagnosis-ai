@@ -8,6 +8,10 @@ import {
   analyzeSymptoms,
   type AnalyzeSymptomsOutput,
 } from '@/ai/flows/analyze-symptoms';
+import {
+  findHospitals,
+  type FindHospitalsOutput,
+} from '@/ai/flows/find-hospitals';
 import { z } from 'zod';
 
 const symptomsSchema = z.object({
@@ -89,6 +93,30 @@ export async function analyzeReportAction(
     return {
       data: null,
       error: 'Failed to analyze the report. Please try again later.',
+    };
+  }
+}
+
+const hospitalsSchema = z.object({
+  city: z.string().min(1, { message: 'City is required.' }),
+});
+
+export async function findHospitalsAction(): Promise<{
+  data: FindHospitalsOutput | null;
+  error: string | null;
+}> {
+  // In a real application, we would get the user's city from their profile or IP geolocation.
+  // For this demo, we will use a hardcoded value.
+  const city = 'New York';
+
+  try {
+    const result = await findHospitals({ city });
+    return { data: result, error: null };
+  } catch (e) {
+    console.error(e);
+    return {
+      data: null,
+      error: 'Failed to find hospitals. Please try again later.',
     };
   }
 }
