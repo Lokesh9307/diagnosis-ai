@@ -7,6 +7,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter,
 } from '@/components/ui/card';
 import {
   Phone,
@@ -23,7 +24,7 @@ import {
 import { Button } from './ui/button';
 import Link from 'next/link';
 import { findHospitalsAction } from '@/app/actions';
-import type { FindHospitalsOutput } from '@/ai/flows/find-hospitals';
+import type { FindHospitalsOutput, Hospital } from '@/ai/flows/find-hospitals';
 import { useToast } from '@/hooks/use-toast';
 import {
   Accordion,
@@ -32,8 +33,11 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 
+const INITIAL_DISPLAY_COUNT = 5;
+
 export function EmergencyResources() {
   const [hospitals, setHospitals] = useState<FindHospitalsOutput | null>(null);
+  const [displayedHospitals, setDisplayedHospitals] = useState<Hospital[]>([]);
   const [loading, setLoading] = useState(true);
   const [locationError, setLocationError] = useState<string | null>(null);
   const { toast } = useToast();
@@ -59,6 +63,7 @@ export function EmergencyResources() {
           });
         } else {
           setHospitals(data);
+          setDisplayedHospitals(data?.hospitals.slice(0, INITIAL_DISPLAY_COUNT) || []);
         }
         setLoading(false);
       },
@@ -86,6 +91,15 @@ export function EmergencyResources() {
     requestLocationAndFetchHospitals();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const handleLoadMore = () => {
+    if (hospitals) {
+      const currentCount = displayedHospitals.length;
+      const nextHospitals = hospitals.hospitals.slice(0, currentCount + INITIAL_DISPLAY_COUNT);
+      setDisplayedHospitals(nextHospitals);
+    }
+  };
+
 
   return (
     <div className="p-4 space-y-6">
@@ -156,7 +170,7 @@ export function EmergencyResources() {
             </div>
           ) : (
             <Accordion type="single" collapsible className="w-full">
-              {hospitals?.hospitals.map((hospital, index) => (
+              {displayedHospitals.map((hospital, index) => (
                 <AccordionItem value={`item-${index}`} key={index}>
                   <AccordionTrigger>
                     <div className="flex items-center gap-2 text-left">
@@ -195,6 +209,13 @@ export function EmergencyResources() {
             </Accordion>
           )}
         </CardContent>
+         {hospitals && displayedHospitals.length < hospitals.hospitals.length && !loading && (
+          <CardFooter>
+            <Button onClick={handleLoadMore} variant="outline" className="w-full">
+              Load More
+            </Button>
+          </CardFooter>
+        )}
       </Card>
     </div>
   );

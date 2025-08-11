@@ -1,11 +1,10 @@
 import { Sidebar, SidebarContent, SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { HeartPulse, Stethoscope, FileScan, Phone, PanelLeft } from 'lucide-react';
+import { HeartPulse, Stethoscope, FileScan, PanelLeft } from 'lucide-react';
 import { SymptomChecker } from '@/components/symptom-checker';
 import { ReportAnalyzer } from '@/components/report-analyzer';
 import { EmergencyResources } from '@/components/emergency-resources';
-import { Button } from '@/components/ui/button';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export default function Home() {
   return (
@@ -24,6 +23,7 @@ export default function Home() {
                </h1>
             </div>
           </div>
+          <ThemeToggle />
         </header>
         <div className="flex flex-1">
         <Sidebar>
