@@ -15,6 +15,10 @@ import {
   Map,
   Loader2,
   MapPin,
+  ShieldAlert,
+  Flame,
+  PersonStanding,
+  HeartPulse,
 } from 'lucide-react';
 import { Button } from './ui/button';
 import Link from 'next/link';
@@ -89,22 +93,34 @@ export function EmergencyResources() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Phone className="text-primary" />
-            Emergency Contacts
+            Emergency Contacts (India)
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <ul className="space-y-2 text-sm">
+          <ul className="space-y-3 text-sm">
             <li className="flex items-center justify-between">
-              <span className="font-medium">National Emergency Number:</span>
-              <span className="font-mono text-primary">911</span>
+              <span className="font-medium flex items-center gap-2"><HeartPulse className="h-4 w-4" /> National Emergency:</span>
+              <span className="font-mono text-primary">112</span>
             </li>
             <li className="flex items-center justify-between">
-              <span className="font-medium">Suicide & Crisis Lifeline:</span>
-              <span className="font-mono text-primary">988</span>
+              <span className="font-medium flex items-center gap-2"><ShieldAlert className="h-4 w-4" /> Police:</span>
+              <span className="font-mono text-primary">100</span>
             </li>
             <li className="flex items-center justify-between">
-              <span className="font-medium">Poison Control:</span>
-              <span className="font-mono text-primary">1-800-222-1222</span>
+              <span className="font-medium flex items-center gap-2"><Ambulance className="h-4 w-4" /> Medical / Ambulance:</span>
+              <span className="font-mono text-primary">102</span>
+            </li>
+             <li className="flex items-center justify-between">
+              <span className="font-medium flex items-center gap-2"><Flame className="h-4 w-4" /> Fire:</span>
+              <span className="font-mono text-primary">101</span>
+            </li>
+            <li className="flex items-center justify-between">
+              <span className="font-medium flex items-center gap-2"><PersonStanding className="h-4 w-4" /> Women Helpline:</span>
+              <span className="font-mono text-primary">1091</span>
+            </li>
+            <li className="flex items-center justify-between">
+              <span className="font-medium flex items-center gap-2"><MapPin className="h-4 w-4" /> Disaster Management:</span>
+              <span className="font-mono text-primary">108</span>
             </li>
           </ul>
         </CardContent>
