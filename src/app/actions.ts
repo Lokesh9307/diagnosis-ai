@@ -12,6 +12,10 @@ import {
   findHospitals,
   type FindHospitalsOutput,
 } from '@/ai/flows/find-hospitals';
+import {
+  getCityFromLocation,
+  type GetCityFromLocationOutput,
+} from '@/ai/flows/get-city-from-location';
 import { z } from 'zod';
 
 const symptomsSchema = z.object({
@@ -97,19 +101,20 @@ export async function analyzeReportAction(
   }
 }
 
-const hospitalsSchema = z.object({
-  city: z.string().min(1, { message: 'City is required.' }),
+const locationSchema = z.object({
+  latitude: z.number(),
+  longitude: z.number(),
 });
 
-export async function findHospitalsAction(): Promise<{
+export async function findHospitalsAction(
+  latitude: number,
+  longitude: number
+): Promise<{
   data: FindHospitalsOutput | null;
   error: string | null;
 }> {
-  // In a real application, we would get the user's city from their profile or IP geolocation.
-  // For this demo, we will use a hardcoded value.
-  const city = 'New York';
-
   try {
+    const { city } = await getCityFromLocation({ latitude, longitude });
     const result = await findHospitals({ city });
     return { data: result, error: null };
   } catch (e) {

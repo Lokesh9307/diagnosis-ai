@@ -21,8 +21,10 @@ const HospitalSchema = z.object({
   address: z.string().describe('The full address of the hospital.'),
   ambulancePhone: z
     .string()
-    .describe('The contact number for the hospital\'s ambulance service.'),
-  distance: z.string().describe('The approximate distance from the city center, e.g., "5 miles".'),
+    .describe("The contact number for the hospital's ambulance service."),
+  distance: z
+    .string()
+    .describe('The approximate distance from the user, e.g., "5 miles".'),
 });
 
 const FindHospitalsOutputSchema = z.object({
@@ -42,11 +44,11 @@ const prompt = ai.definePrompt({
   name: 'findHospitalsPrompt',
   input: { schema: FindHospitalsInputSchema },
   output: { schema: FindHospitalsOutputSchema },
-  prompt: `You are a helpful assistant that finds hospitals. Find 5 hospitals in the following city: {{{city}}}. 
+  prompt: `You are a helpful assistant that finds hospitals. Find 5 hospitals near the user in the following city: {{{city}}}. 
   
-  Provide their name, address, ambulance phone number, and an approximate distance from the city center.
+  Provide their name, address, ambulance phone number, and an approximate distance from the user's location within the city.
   
-  Sort the hospitals by their distance from the city center, from closest to farthest.`,
+  Sort the hospitals by their distance from the user, from closest to farthest.`,
 });
 
 const findHospitalsFlow = ai.defineFlow(

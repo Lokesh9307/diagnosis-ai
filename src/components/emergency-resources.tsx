@@ -8,7 +8,14 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Phone, Hospital, Ambulance, Map, Loader2 } from 'lucide-react';
+import {
+  Phone,
+  Hospital,
+  Ambulance,
+  Map,
+  Loader2,
+  MapPin,
+} from 'lucide-react';
 import { Button } from './ui/button';
 import Link from 'next/link';
 import { findHospitalsAction } from '@/app/actions';
@@ -24,25 +31,57 @@ import {
 export function EmergencyResources() {
   const [hospitals, setHospitals] = useState<FindHospitalsOutput | null>(null);
   const [loading, setLoading] = useState(true);
+  const [locationError, setLocationError] = useState<string | null>(null);
   const { toast } = useToast();
 
-  useEffect(() => {
-    async function loadHospitals() {
-      setLoading(true);
-      const { data, error } = await findHospitalsAction();
-      if (error) {
-        toast({
-          variant: 'destructive',
-          title: 'Error finding hospitals',
-          description: error,
-        });
-      } else {
-        setHospitals(data);
-      }
+  const requestLocationAndFetchHospitals = () => {
+    setLocationError(null);
+    setLoading(true);
+    if (!navigator.geolocation) {
+      setLocationError('Geolocation is not supported by your browser.');
       setLoading(false);
+      return;
     }
-    loadHospitals();
-  }, [toast]);
+
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const { latitude, longitude } = position.coords;
+        const { data, error } = await findHospitalsAction(latitude, longitude);
+        if (error) {
+          toast({
+            variant: 'destructive',
+            title: 'Error finding hospitals',
+            description: error,
+          });
+        } else {
+          setHospitals(data);
+        }
+        setLoading(false);
+      },
+      (error) => {
+        switch (error.code) {
+          case error.PERMISSION_DENIED:
+            setLocationError('You denied the request for Geolocation.');
+            break;
+          case error.POSITION_UNAVAILABLE:
+            setLocationError('Location information is unavailable.');
+            break;
+          case error.TIMEOUT:
+            setLocationError('The request to get user location timed out.');
+            break;
+          default:
+            setLocationError('An unknown error occurred.');
+            break;
+        }
+        setLoading(false);
+      }
+    );
+  };
+
+  useEffect(() => {
+    requestLocationAndFetchHospitals();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="p-4 space-y-6">
@@ -78,7 +117,7 @@ export function EmergencyResources() {
             Nearby Hospitals
           </CardTitle>
           <CardDescription>
-            Hospitals in your area sorted by distance.
+            Hospitals near your current location.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -87,13 +126,25 @@ export function EmergencyResources() {
               <Loader2 className="mr-2 h-6 w-6 animate-spin" />
               <span>Finding nearby hospitals...</span>
             </div>
+          ) : locationError ? (
+            <div className="text-center text-sm text-destructive">
+              <p>{locationError}</p>
+              <Button
+                variant="link"
+                className="mt-2"
+                onClick={requestLocationAndFetchHospitals}
+              >
+                <MapPin className="mr-2 h-4 w-4" />
+                Allow Location Access
+              </Button>
+            </div>
           ) : (
             <Accordion type="single" collapsible className="w-full">
               {hospitals?.hospitals.map((hospital, index) => (
                 <AccordionItem value={`item-${index}`} key={index}>
                   <AccordionTrigger>
-                    <div className="flex items-center gap-2">
-                      <Hospital className="h-4 w-4" />
+                    <div className="flex items-center gap-2 text-left">
+                      <Hospital className="h-4 w-4 flex-shrink-0" />
                       <span className="font-semibold">{hospital.name}</span>
                     </div>
                   </AccordionTrigger>
