@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useState, useEffect, useRef, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { analyzeReportAction } from '@/app/actions';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -40,7 +40,7 @@ const MAX_FILE_SIZE_MB = 5;
 const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
 
 export function ReportAnalyzer() {
-  const [state, formAction] = useFormState(analyzeReportAction, initialState);
+  const [state, formAction] = useActionState(analyzeReportAction, initialState);
   const { toast } = useToast();
   const [reportDataUri, setReportDataUri] = useState('');
   const [fileName, setFileName] = useState('');
