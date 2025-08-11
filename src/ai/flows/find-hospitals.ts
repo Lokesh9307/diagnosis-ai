@@ -44,11 +44,11 @@ const prompt = ai.definePrompt({
   name: 'findHospitalsPrompt',
   input: { schema: FindHospitalsInputSchema },
   output: { schema: FindHospitalsOutputSchema },
-  prompt: `You are a helpful assistant that finds hospitals. Find 5 hospitals near the user in the following city: {{{city}}}. 
+  prompt: `You are a helpful assistant that finds hospitals. Find 5 hospitals near the user in the following city: {{{city}}}. Prioritize government hospitals first in the list.
   
   Provide their name, address, ambulance phone number, and an approximate distance from the user's location within the city.
   
-  Sort the hospitals by their distance from the user, from closest to farthest.`,
+  Sort the hospitals by their distance from the user, from closest to farthest, keeping government hospitals at the top.`,
 });
 
 const findHospitalsFlow = ai.defineFlow(
