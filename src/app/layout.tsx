@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'MediQuery AI',
+  title: 'Diagnosis AI',
   description: 'AI-powered symptom and medical report analysis',
 };
 
