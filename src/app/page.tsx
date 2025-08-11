@@ -1,21 +1,32 @@
-import { Sidebar, SidebarContent, SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
+import { Sidebar, SidebarContent, SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { HeartPulse, Stethoscope, FileScan, Phone } from 'lucide-react';
+import { HeartPulse, Stethoscope, FileScan, Phone, PanelLeft } from 'lucide-react';
 import { SymptomChecker } from '@/components/symptom-checker';
 import { ReportAnalyzer } from '@/components/report-analyzer';
 import { EmergencyResources } from '@/components/emergency-resources';
+import { Button } from '@/components/ui/button';
 
 export default function Home() {
   return (
     <SidebarProvider>
       <div className="flex min-h-screen w-full flex-col bg-background">
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-center border-b bg-background/80 backdrop-blur-sm">
+        <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
           <div className="flex items-center gap-2">
-            <HeartPulse className="h-8 w-8 text-primary" />
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">
-              MediQuery AI
-            </h1>
+            <SidebarTrigger asChild className="md:hidden">
+              <Button variant="ghost" size="icon">
+                <>
+                  <PanelLeft />
+                  <span className="sr-only">Toggle Sidebar</span>
+                </>
+              </Button>
+            </SidebarTrigger>
+            <div className="flex items-center gap-2">
+               <HeartPulse className="h-8 w-8 text-primary" />
+               <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                 MediQuery AI
+               </h1>
+            </div>
           </div>
         </header>
         <div className="flex flex-1">
