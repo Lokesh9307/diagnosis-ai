@@ -19,7 +19,7 @@ export default function Home() {
             <div className="flex items-center gap-2">
                <HeartPulse className="h-8 w-8 text-primary" />
                <h1 className="text-2xl font-bold tracking-tight text-foreground">
-                 MediQuery AI
+                 Diagnosis AI
                </h1>
             </div>
           </div>
