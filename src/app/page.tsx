@@ -13,13 +13,9 @@ export default function Home() {
       <div className="flex min-h-screen w-full flex-col bg-background">
         <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
           <div className="flex items-center gap-2">
-            <SidebarTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon">
-                <>
-                  <PanelLeft />
-                  <span className="sr-only">Toggle Sidebar</span>
-                </>
-              </Button>
+            <SidebarTrigger className="md:hidden">
+              <PanelLeft />
+              <span className="sr-only">Toggle Sidebar</span>
             </SidebarTrigger>
             <div className="flex items-center gap-2">
                <HeartPulse className="h-8 w-8 text-primary" />
